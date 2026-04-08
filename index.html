@@ -16,14 +16,28 @@
     }
 
     :root {
-      --cyan:    #00ffcc;
-      --magenta: #ff00ff;
-      --yellow:  #ffee00;
-      --dark:    rgba(0, 8, 20, 0.82);
-      --dark-hover: rgba(0, 20, 40, 0.90);
-      --border:  2px solid var(--cyan);
-      --shadow:  4px 4px 0px #000;
-      --shadow-cyan: 4px 4px 0px rgba(0, 255, 204, 0.4);
+      /* paleta */
+      --cyan:       #7DF9FF;
+      --cyan-soft:  #4FD1C5;
+      --yellow:     #FFC857;
+      --orange:     #FFB347;
+      --green:      #6EE7B7;
+      --green-go:   #22C55E;
+      --text-main:  #E6EDF3;
+      --text-sub:   #9BAEC8;
+
+      /* superficies */
+      --dark:       rgba(11, 15, 20, 0.86);
+      --dark-hover: rgba(18, 26, 34, 0.93);
+      --glass:      rgba(255, 255, 255, 0.05);
+
+      /* bordes / sombras */
+      --border:     2px solid var(--cyan);
+      --border-sub: 1px solid rgba(255, 255, 255, 0.10);
+      --shadow:     4px 4px 0px rgba(0,0,0,0.7);
+      --glow:       0 0 14px rgba(125, 249, 255, 0.5);
+      --shadow-glow:4px 4px 0px rgba(125, 249, 255, 0.35);
+
       --font-pixel: 'Press Start 2P', monospace;
       --font-vt:    'VT323', monospace;
     }
@@ -32,13 +46,13 @@
 
     body {
       font-family: var(--font-vt);
-      color: #fff;
-      background: #000510;
+      color: var(--text-main);
+      background: #0B0F14;
       overflow-x: hidden;
       cursor: crosshair;
     }
 
-    /* ─── VIDEO BG ─── */
+    /* ─── GIF BG ─── */
     .video-bg {
       position: fixed;
       inset: 0;
@@ -46,7 +60,7 @@
       overflow: hidden;
     }
 
-    .video-bg video {
+    .video-bg img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -60,11 +74,11 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(0, 5, 15, 0.75) 0%,
-        rgba(0, 5, 15, 0.35) 40%,
+        rgba(11, 15, 20, 0.78) 0%,
+        rgba(11, 15, 20, 0.30) 40%,
         rgba(0, 0, 0, 0.00) 55%,
-        rgba(0, 0, 0, 0.25) 80%,
-        rgba(0, 0, 0, 0.55) 100%
+        rgba(11, 15, 20, 0.22) 80%,
+        rgba(11, 15, 20, 0.55) 100%
       );
       pointer-events: none;
       z-index: 1;
@@ -165,7 +179,7 @@
       font-family: var(--font-pixel);
       font-size: 0.55rem;
       letter-spacing: 0.04em;
-      color: rgba(0, 255, 204, 0.6);
+      color: var(--text-sub);
       text-decoration: none;
       padding: 12px 14px;
       transition: background 0.1s steps(1), color 0.1s steps(1);
@@ -173,7 +187,7 @@
 
     .nav-links a:hover {
       background: var(--cyan);
-      color: #000;
+      color: #0B0F14;
     }
 
     .lang-toggle {
@@ -203,7 +217,7 @@
 
     .lang-btn.active {
       background: var(--cyan);
-      color: #000;
+      color: #0B0F14;
     }
 
     .lang-btn:hover:not(.active) {
@@ -242,14 +256,15 @@
     .hero-eyebrow::before {
       content: '> ';
       color: var(--cyan);
+      text-shadow: var(--glow);
     }
 
     .hero-name {
       font-family: var(--font-pixel);
       font-size: clamp(1.4rem, 3.5vw, 2.6rem);
       line-height: 1.5;
-      color: #fff;
-      text-shadow: 3px 3px 0 var(--cyan), 6px 6px 0 rgba(0,255,204,0.2);
+      color: var(--text-main);
+      text-shadow: 3px 3px 0 var(--cyan), 0 0 20px rgba(125,249,255,0.25);
       margin-bottom: 12px;
       opacity: 0;
       animation: pixelReveal 0.5s steps(6) 0.3s forwards;
@@ -258,7 +273,7 @@
     .hero-subtitle {
       font-family: var(--font-vt);
       font-size: clamp(1.2rem, 2.5vw, 1.7rem);
-      color: rgba(0, 255, 204, 0.75);
+      color: var(--cyan-soft);
       letter-spacing: 0.12em;
       margin-bottom: 32px;
       opacity: 0;
@@ -289,8 +304,8 @@
     }
 
     .email-wrap:focus-within {
-      box-shadow: var(--shadow-cyan);
-      border-color: #fff;
+      box-shadow: var(--shadow-glow), var(--glow);
+      border-color: var(--cyan);
     }
 
     .email-wrap.shake {
@@ -304,13 +319,14 @@
       outline: none;
       font-family: var(--font-pixel);
       font-size: 0.52rem;
-      color: var(--cyan);
+      color: var(--text-main);
       padding: 12px 14px;
       letter-spacing: 0.05em;
     }
 
     .email-input::placeholder {
-      color: rgba(0, 255, 204, 0.3);
+      color: var(--text-sub);
+      opacity: 0.6;
     }
 
     .send-btn {
@@ -327,7 +343,7 @@
     }
 
     .send-btn:hover {
-      background: #fff;
+      background: var(--text-main);
       transform: scale(1.06);
     }
 
@@ -357,7 +373,7 @@
       gap: 8px;
       font-family: var(--font-pixel);
       font-size: 0.48rem;
-      color: rgba(0, 255, 204, 0.6);
+      color: var(--text-sub);
       margin-top: 16px;
       letter-spacing: 0.06em;
       opacity: 0;
@@ -367,8 +383,8 @@
     .available-dot {
       width: 8px;
       height: 8px;
-      background: #00ff88;
-      box-shadow: 0 0 0 2px rgba(0,255,136,0.3);
+      background: var(--green-go);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
       animation: pixelBlink 1.4s steps(1) infinite;
       flex-shrink: 0;
     }
@@ -388,7 +404,7 @@
       font-family: var(--font-pixel);
       font-size: 0.58rem;
       letter-spacing: 0.06em;
-      color: #000;
+      color: #0B0F14;
       text-decoration: none;
       background: var(--cyan);
       border: 2px solid var(--cyan);
@@ -403,7 +419,7 @@
     .cta-btn:hover {
       background: transparent;
       color: var(--cyan);
-      box-shadow: var(--shadow-cyan);
+      box-shadow: var(--shadow-glow), var(--glow);
       transform: translate(-2px, -2px);
     }
 
@@ -438,9 +454,9 @@
       width: 44px;
       height: 44px;
       border-right: var(--border);
-      color: rgba(0, 255, 204, 0.6);
+      color: var(--text-sub);
       text-decoration: none;
-      transition: background 0.1s steps(1), color 0.1s steps(1);
+      transition: background 0.1s steps(1), color 0.1s steps(1), box-shadow 0.1s steps(1);
     }
 
     .social-link:last-child {
@@ -449,7 +465,8 @@
 
     .social-link:hover {
       background: var(--cyan);
-      color: #000;
+      color: #0B0F14;
+      box-shadow: inset 0 0 12px rgba(125,249,255,0.3);
     }
 
     .social-link svg {
@@ -488,14 +505,14 @@
 
     .section-label::before {
       content: '// ';
-      color: rgba(255,238,0,0.4);
+      color: rgba(255, 200, 87, 0.35);
     }
 
     .section-title {
       font-family: var(--font-pixel);
       font-size: clamp(1rem, 2.5vw, 1.6rem);
-      color: #fff;
-      text-shadow: 3px 3px 0 var(--cyan);
+      color: var(--text-main);
+      text-shadow: 3px 3px 0 var(--cyan), 0 0 18px rgba(125,249,255,0.2);
       margin-bottom: 40px;
       line-height: 1.5;
     }
@@ -521,29 +538,29 @@
 
     .project-card:hover {
       background: var(--dark-hover);
-      border-color: #fff;
+      border-color: var(--cyan);
       transform: translate(-3px, -3px);
-      box-shadow: 7px 7px 0px #000;
+      box-shadow: 7px 7px 0px rgba(0,0,0,0.6), var(--glow);
     }
 
     .project-num {
       font-family: var(--font-pixel);
       font-size: 0.48rem;
-      color: var(--magenta);
+      color: var(--orange);
       letter-spacing: 0.1em;
     }
 
     .project-title {
       font-family: var(--font-pixel);
       font-size: 0.85rem;
-      color: #fff;
+      color: var(--text-main);
       line-height: 1.6;
     }
 
     .project-desc {
       font-family: var(--font-vt);
       font-size: 1.1rem;
-      color: rgba(0, 255, 204, 0.7);
+      color: var(--text-sub);
       line-height: 1.5;
       flex: 1;
     }
@@ -557,8 +574,8 @@
     .tech-tag {
       font-family: var(--font-pixel);
       font-size: 0.42rem;
-      color: #000;
-      background: var(--cyan);
+      color: #0B0F14;
+      background: var(--green);
       padding: 4px 8px;
       letter-spacing: 0.04em;
     }
@@ -577,8 +594,9 @@
     }
 
     .project-link:hover {
-      color: #fff;
+      color: var(--cyan);
       gap: 12px;
+      text-shadow: var(--glow);
     }
 
     /* ─── PIXEL DECORATIONS ─── */
@@ -615,11 +633,9 @@
 </head>
 <body>
 
-<!-- VIDEO BACKGROUND -->
+<!-- GIF BACKGROUND -->
 <div class="video-bg">
-  <video autoplay muted loop playsinline>
-    <source src="video.mp4" type="video/mp4" />
-  </video>
+  <img src="gif.gif" alt="" />
 </div>
 
 <!-- SCANLINES + FLICKER -->
